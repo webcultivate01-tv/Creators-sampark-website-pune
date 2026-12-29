@@ -1,0 +1,21 @@
+name: creater-sampark
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+    environment:
+      RC_HOME: /data/workspace
+      RC_MAIL_QUEUE: preview
+    volumes:
+      - data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 30s
+volumes:
+  data:
+    name: "${DATA_VOLUME:-creater-sampark-data}"
